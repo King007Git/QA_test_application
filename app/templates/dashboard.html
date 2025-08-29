@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 id="dashboard-header">Welcome, {{ session.username }}!</h1>
+    <a href="{{ url_for('logout') }}" class="btn btn-danger" id="logout-btn">Logout</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="card-title">Upload CSV File</h2>
+        <form action="{{ url_for('dashboard') }}" method="post" enctype="multipart/form-data">
+            <div class="input-group">
+                <input type="file" class="form-control" id="file" name="file" accept=".csv">
+                <button class="btn btn-success" type="submit" id="upload-btn">Upload</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if headers %}
+<div class="card">
+    <div class="card-body">
+        <h2 class="card-title">CSV Data</h2>
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered" id="csv-table">
+                <thead class="table-dark">
+                    <tr>
+                        {% for header in headers %}
+                            <th>{{ header }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for cell in row %}
+                            <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

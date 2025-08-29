@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyd
+**/__pycache__/
+
+env_test_selenium/

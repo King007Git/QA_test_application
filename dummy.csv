@@ -1,0 +1,9 @@
+ProductID,ProductName,Category,Price,InStock
+101,Laptop,Electronics,1200,Yes
+102,Smartphone,Electronics,800,Yes
+103,Coffee Maker,Home Appliances,150,No
+104,Desk Chair,Furniture,250,Yes
+105,Bookshelf,Furniture,180,Yes
+201,T-Shirt,Apparel,25,Yes
+202,Jeans,Apparel,70,No
+203,Running Shoes,Footwear,110,Yes
